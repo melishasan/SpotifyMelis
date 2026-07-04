@@ -1,1 +1,1 @@
-DESCRIBE songs;
+DROP TABLE IF EXISTS songs;

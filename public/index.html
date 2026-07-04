@@ -3,27 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spotify Genre Songs</title>
+  <title>SpotifyMelis</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <main class="container">
-    <h1>Spotify Song Finder</h1>
-
-    <div class="search-box">
-      <select id="genreSelect">
-        <option value="rock">Rock</option>
-        <option value="pop">Pop</option>
-        <option value="rap">Rap</option>
-        <option value="jazz">Jazz</option>
-        <option value="metal">Metal</option>
-        <option value="classical">Classical</option>
-      </select>
-
-      <button id="searchBtn">Get Songs</button>
+<body class="app-page">
+  <header class="top-bar">
+    <div>
+      <h1>SpotifyMelis</h1>
+      <p id="welcomeText">Welcome back</p>
     </div>
 
-    <p id="status"></p>
+    <button id="logoutBtn" class="logout-btn">Logout</button>
+  </header>
+
+  <main class="main-container">
+    <section class="hero-card">
+      <p class="label">Music discovery</p>
+      <h2>Find songs by genre</h2>
+      <p class="hero-text">
+        Choose a genre and get songs from Spotify, saved through your MySQL database.
+      </p>
+
+      <div class="search-panel">
+        <select id="genreSelect">
+          <option value="rock">Rock</option>
+          <option value="pop">Pop</option>
+          <option value="rap">Rap</option>
+          <option value="jazz">Jazz</option>
+          <option value="metal">Metal</option>
+          <option value="classical">Classical</option>
+        </select>
+
+        <button id="searchBtn">Get Songs</button>
+      </div>
+
+      <p id="status"></p>
+    </section>
 
     <section id="songs" class="songs-grid"></section>
   </main>

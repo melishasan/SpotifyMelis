@@ -1,15 +1,25 @@
 const express = require("express");
+const searchByGenre = require("../spotify/searchByGenre");
+
 const router = express.Router();
 
-const getSongs = require("../services/getSongs");
-
-router.get("/:genre", async (req, res, next) => {
+router.get("/:genre", async (req, res) => {
   try {
-    const result = await getSongs.getMultiple(req.params.genre);
-    res.json(result);
+    const { genre } = req.params;
+
+    const songs = await searchByGenre(genre);
+
+    res.json({
+      message: "Songs fetched from Spotify",
+      data: songs,
+    });
   } catch (err) {
-    console.error("Error while getting songs:", err.message);
-    next(err);
+    console.error("Spotify songs error:", err.response?.data || err.message);
+
+    res.status(500).json({
+      message: "Could not fetch songs from Spotify",
+      error: err.response?.data || err.message,
+    });
   }
 });
 
