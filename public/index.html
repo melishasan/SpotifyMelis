@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Genre Songs</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Spotify Song Finder</h1>
+
+    <div class="search-box">
+      <select id="genreSelect">
+        <option value="rock">Rock</option>
+        <option value="pop">Pop</option>
+        <option value="rap">Rap</option>
+        <option value="jazz">Jazz</option>
+        <option value="metal">Metal</option>
+        <option value="classical">Classical</option>
+      </select>
+
+      <button id="searchBtn">Get Songs</button>
+    </div>
+
+    <p id="status"></p>
+
+    <section id="songs" class="songs-grid"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
